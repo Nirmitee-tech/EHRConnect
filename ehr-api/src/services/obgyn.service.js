@@ -3778,14 +3778,14 @@ class ObGynService {
       }
     }
 
-    // BMI adjustment
+    // BMI adjustment (check the higher threshold first so BMI >= 35 is reachable)
     if (bmi !== undefined && bmi !== null) {
-      if (bmi >= 30) {
-        clinicalPregnancyRate -= 8;
-        liveBirthRate -= 10;
-      } else if (bmi >= 35) {
+      if (bmi >= 35) {
         clinicalPregnancyRate -= 15;
         liveBirthRate -= 18;
+      } else if (bmi >= 30) {
+        clinicalPregnancyRate -= 8;
+        liveBirthRate -= 10;
       }
     }
 
